@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Care Research</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#1D9E75; --teal-lt:#E1F5EE; --teal-md:#9FE1CB;
+  --ink:#1a1a18; --muted:#6b6b68; --faint:#f5f4f0;
+  --border:#e2e0d8; --white:#fff;
+  --amber:#BA7517; --amber-lt:#FAEEDA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--faint);color:var(--ink);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:2rem 1rem 4rem}
+.shell{width:100%;max-width:640px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--teal);margin-bottom:2rem}
+.card{background:var(--white);border-radius:20px;padding:2rem;border:1px solid var(--border);margin-bottom:1rem}
+.serif{font-family:'Instrument Serif',serif}
+h1{font-family:'Instrument Serif',serif;font-size:28px;line-height:1.2;letter-spacing:-.03em;margin-bottom:12px}
+.sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.pill{display:flex;align-items:flex-start;gap:8px;background:var(--amber-lt);border:1px solid #EF9F27;border-radius:10px;padding:10px 14px;font-size:13px;color:var(--amber);line-height:1.5}
+.time{font-size:12px;color:var(--muted);margin-top:14px;display:flex;align-items:center;gap:5px}
+.start-wrap{text-align:right;margin-top:.75rem}
+
+.prog-wrap{margin-bottom:2rem}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:8px}
+.prog-lbl,.prog-pct{font-size:12px;color:var(--muted);font-weight:500}
+.prog-track{height:3px;background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
+
+.form-card{background:var(--white);border-radius:20px;padding:2rem 2rem 1.5rem;border:1px solid var(--border);margin-bottom:1rem}
+.q{display:none}.q.on{display:block}
+.qnum{font-size:11px;font-weight:500;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.qtxt{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.3;letter-spacing:-.02em;margin-bottom:6px}
+.qhint{font-size:13px;color:var(--muted);margin-bottom:1.5rem;line-height:1.5}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer;background:var(--white);text-align:left;width:100%;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--teal-md);background:var(--teal-lt)}
+.opt.on{border-color:var(--teal);background:var(--teal-lt)}
+.radio{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.on .radio{border-color:var(--teal);background:var(--teal)}
+.rdot{width:6px;height:6px;border-radius:50%;background:#fff;display:none}
+.opt.on .rdot{display:block}
+.chkbox{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.on .chkbox{border-color:var(--teal);background:var(--teal)}
+.chksvg{display:none}
+.opt.on .chksvg{display:block}
+
+.scale-row{display:flex;gap:8px;margin-bottom:10px}
+.sbtn{flex:1;padding:14px 0;border:1px solid var(--border);border-radius:12px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .15s}
+.sbtn:hover{border-color:var(--teal-md);color:var(--teal)}
+.sbtn.on{border-color:var(--teal);background:var(--teal-lt);color:var(--teal)}
+.scale-lbls{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+
+textarea{width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);line-height:1.6;resize:none;outline:none;background:var(--white);transition:border-color .15s;min-height:110px}
+textarea:focus{border-color:var(--teal)}
+textarea::placeholder{color:#bbb}
+input[type=email]{width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--ink);outline:none;background:var(--white);transition:border-color .15s}
+input[type=email]:focus{border-color:var(--teal)}
+input[type=email]::placeholder{color:#bbb}
+.skip{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.btn-back{padding:10px 18px;border:1px solid var(--border);border-radius:10px;background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--muted);cursor:pointer}
+.btn-back:hover{background:var(--faint)}
+.btn-go{padding:12px 24px;border:none;border-radius:10px;background:var(--teal);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-go:hover{background:#0F6E56}
+.btn-go:disabled{background:var(--border);color:var(--muted);cursor:not-allowed}
+.errbox{display:none;margin-top:10px;padding:10px 14px;background:#FCEBEB;border-radius:10px;font-size:12px;color:#791F1F;border:1px solid #F7C1C1}
+
+.ty{display:none}.ty.on{display:block}
+.ty-icon{width:56px;height:56px;border-radius:50%;background:var(--teal-lt);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.ty-title{font-family:'Instrument Serif',serif;font-size:26px;letter-spacing:-.02em;margin-bottom:10px}
+.ty-sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+.eye{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin-bottom:8px}
+.tmpl-title{font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-.02em;margin-bottom:10px;line-height:1.3}
+.tmpl-sub{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:1.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.5rem}
+.chip{font-size:11px;padding:4px 10px;border-radius:99px;border:1px solid var(--border);color:var(--muted);background:var(--faint)}
+.gh{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#0d1117;border-radius:12px;text-decoration:none}
+.gh:hover{opacity:.85}
+.gh-meta{flex:1}
+.gh-lbl{font-size:11px;color:#8b949e;margin-bottom:2px;font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.gh-url{font-family:'Courier New',monospace;font-size:13px;color:#58a6ff}
+.gh-star{display:flex;align-items:center;gap:4px;font-size:12px;color:#e3b341}
+.footer{text-align:center;font-size:12px;color:var(--muted);line-height:1.6;padding:0 1rem}
+@media(max-width:480px){h1{font-size:22px}.qtxt{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="dot"></div>
+
+  <!-- INTRO -->
+  <div id="intro">
+    <div class="card">
+      <h1>Are you managing your parents' health from another city?</h1>
+      <p class="sub">We're building a product to make remote parent care less fragmented and stressful. Tell us about your experience — your answers will directly shape what we build.</p>
+      <div class="pill">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#BA7517" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span>Complete this form and get <strong>200+ plug-and-play N8n automation templates</strong> across industries — free.</span>
+      </div>
+      <div class="time">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6b6b68" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Takes about 2 min &middot; 10 questions
+      </div>
+    </div>
+    <div class="start-wrap">
+      <button class="btn-go" onclick="startForm()">
+        Start
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div id="form" style="display:none">
+    <div class="prog-wrap">
+      <div class="prog-top">
+        <span class="prog-lbl" id="prog-lbl">Question 1 of 10</span>
+        <span class="prog-pct" id="prog-pct">10%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:10%"></div></div>
+    </div>
+
+    <div class="form-card">
+
+      <div class="q on" id="q1">
+        <div class="qnum">01 &middot; Location</div>
+        <div class="qtxt">How far do you live from your parents right now?</div>
+        <div class="qhint">We want to understand the distance-related challenges</div>
+        <div class="opts">
+          <button class="opt" type="button" onclick="pick(this,'q1')"><span class="radio"><span class="rdot"></span></span>Same city</button>
+          <button class="opt" type="button" onclick="pick(this,'q1')"><span class="radio"><span class="rdot"></span></span>1–3 hours away</button>
+          <button class="opt" type="button" onclick="pick(this,'q1')"><span class="radio"><span class="rdot"></span></span>3–6 hours away</button>
+          <button class="opt" type="button" onclick="pick(this,'q1')"><span class="radio"><span class="rdot"></span></span>6+ hours / different state</button>
+          <button class="opt" type="button" onclick="pick(this,'q1')"><span class="radio"><span class="rdot"></span></span>Different country</button>
+        </div>
+      </div>
+
+      <div class="q" id="q2">
+        <div class="qnum">02 &middot; Time</div>
+        <div class="qtxt">How many hours a week do you spend managing their health?</div>
+        <div class="qhint">Calls, coordination, appointments, transfers — all of it</div>
+        <div class="opts">
+          <button class="opt" type="button" onclick="pick(this,'q2')"><span class="radio"><span class="rdot"></span></span>Less than 2 hours</button>
+          <button class="opt" type="button" onclick="pick(this,'q2')"><span class="radio"><span class="rdot"></span></span>2–5 hours</button>
+          <button class="opt" type="button" onclick="pick(this,'q2')"><span class="radio"><span class="rdot"></span></span>5–10 hours</button>
+          <button class="opt" type="button" onclick="pick(this,'q2')"><span class="radio"><span class="rdot"></span></span>10+ hours — it's basically a part-time job</button>
+        </div>
+      </div>
+
+      <div class="q" id="q3">
+        <div class="qnum">03 &middot; Finance</div>
+        <div class="qtxt">How much do you spend monthly on parent care?</div>
+        <div class="qhint">Medicines, bills, transfers, emergencies — rough estimate is fine</div>
+        <div class="opts">
+          <button class="opt" type="button" onclick="pick(this,'q3')"><span class="radio"><span class="rdot"></span></span>Less than &#8377;5,000</button>
+          <button class="opt" type="button" onclick="pick(this,'q3')"><span class="radio"><span class="rdot"></span></span>&#8377;5,000 – &#8377;15,000</button>
+          <button class="opt" type="button" onclick="pick(this,'q3')"><span class="radio"><span class="rdot"></span></span>&#8377;15,000 – &#8377;30,000</button>
+          <button class="opt" type="button" onclick="pick(this,'q3')"><span class="radio"><span class="rdot"></span></span>&#8377;30,000+</button>
+        </div>
+      </div>
+
+      <div class="q" id="q4">
+        <div class="qnum">04 &middot; Pain points</div>
+        <div class="qtxt">What frustrates you most? Select everything that applies.</div>
+        <div class="qhint">No wrong answers — pick as many as feel true</div>
+        <div class="opts">
+          <button class="opt" type="button" onclick="toggle(this,'q4')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tracking medications &amp; refills</button>
+          <button class="opt" type="button" onclick="toggle(this,'q4')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Getting and storing health reports</button>
+          <button class="opt" type="button" onclick="toggle(this,'q4')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sending money quickly in emergencies</button>
+          <button class="opt" type="button" onclick="toggle(this,'q4')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Managing recurring bills from a distance</button>
+          <button class="opt" type="button" onclick="toggle(this,'q4')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Knowing if they're actually okay day-to-day</button>
+          <button class="opt" type="button" onclick="toggle(this,'q4')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Coordinating with doctors &amp; specialists</button>
+        </div>
+      </div>
+
+      <div class="q" id="q5">
+        <div class="qnum">05 &middot; Intensity</div>
+        <div class="qtxt">How stressful is managing your parent's health remotely?</div>
+        <div class="qhint">1 is barely noticeable, 5 is constantly on your mind</div>
+        <div class="scale-row">
+          <button class="sbtn" type="button" onclick="scale(this,'q5')">1</button>
+          <button class="sbtn" type="button" onclick="scale(this,'q5')">2</button>
+          <button class="sbtn" type="button" onclick="scale(this,'q5')">3</button>
+          <button class="sbtn" type="button" onclick="scale(this,'q5')">4</button>
+          <button class="sbtn" type="button" onclick="scale(this,'q5')">5</button>
+        </div>
+        <div class="scale-lbls"><span>Not stressful at all</span><span>Extremely stressful</span></div>
+      </div>
+
+      <div class="q" id="q6">
+        <div class="qnum">06 &middot; Current approach</div>
+        <div class="qtxt">How do you currently stay updated on their health?</div>
+        <div class="qhint">What's your actual system today — pick all that apply</div>
+        <div class="opts">
+          <button class="opt" type="button" onclick="toggle(this,'q6')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Daily phone or video calls</button>
+          <button class="opt" type="button" onclick="toggle(this,'q6')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>WhatsApp — only when something happens</button>
+          <button class="opt" type="button" onclick="toggle(this,'q6')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I visit as often as I can</button>
+          <button class="opt" type="button" onclick="toggle(this,'q6')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>A sibling or relative keeps me updated</button>
+          <button class="opt" type="button" onclick="toggle(this,'q6')"><span class="chkbox"><svg class="chksvg" width="10" height="10" fill="none" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Honestly, I don't have a good system</button>
+        </div>
+      </div>
+
+      <div class="q" id="q7">
+        <div class="qnum">07 &middot; Your story</div>
+        <div class="qtxt">Describe the most stressful health moment you've dealt with from a distance.</div>
+        <div class="qhint">What happened and what made it hard to handle remotely? Even a sentence helps.</div>
+        <textarea id="ans7" oninput="A['q7']=this.value" placeholder="e.g. Papa had chest pain at 2am and I had no idea which hospital to call, or where his past ECG reports were..." rows="5"></textarea>
+      </div>
+
+      <div class="q" id="q8">
+        <div class="qnum">08 &middot; Wish list</div>
+        <div class="qtxt">If one thing could be automated for you right now, what would it be?</div>
+        <div class="qhint">Think about what wastes the most of your time or causes the most anxiety</div>
+        <textarea id="ans8" oninput="A['q8']=this.value" placeholder="e.g. I wish someone would handle the monthly medicine refills and deposit money to Papa's account automatically..." rows="4"></textarea>
+      </div>
+
+      <div class="q" id="q9">
+        <div class="qnum">09 &middot; Value</div>
+        <div class="qtxt">Would you pay for a service that handled all of this coordination?</div>
+        <div class="qhint">Completely honest answers help us build the right product</div>
+        <div class="opts">
+          <button class="opt" type="button" onclick="pick(this,'q9')"><span class="radio"><span class="rdot"></span></span>No — it would need to be free</button>
+          <button class="opt" type="button" onclick="pick(this,'q9')"><span class="radio"><span class="rdot"></span></span>Yes — up to &#8377;99 / month</button>
+          <button class="opt" type="button" onclick="pick(this,'q9')"><span class="radio"><span class="rdot"></span></span>Yes — up to &#8377;199 / month</button>
+          <button class="opt" type="button" onclick="pick(this,'q9')"><span class="radio"><span class="rdot"></span></span>Yes — up to &#8377;299 / month or more</button>
+        </div>
+      </div>
+
+      <div class="q" id="q10">
+        <div class="qnum">10 &middot; Early access</div>
+        <div class="qtxt">Want early access + the 200 N8n templates?</div>
+        <div class="qhint">Drop your email. We'll send the templates link immediately and reach out before launch.</div>
+        <input type="email" id="ans10" oninput="A['q10']=this.value" placeholder="you@email.com">
+        <div class="skip">You can skip this and still submit</div>
+      </div>
+
+      <div class="nav">
+        <button class="btn-back" id="btn-back" type="button" onclick="goBack()" style="visibility:hidden">&#8592; Back</button>
+        <button class="btn-go" id="btn-next" type="button" onclick="goNext()">
+          <span id="next-lbl">Next</span>
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="errbox" id="errbox">Something went wrong. Check your Formspree ID or try again.</div>
+    </div>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="ty" id="ty">
+    <div class="card" style="text-align:center">
+      <div class="ty-icon">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#1D9E75" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 class="ty-title">Thank you — this means a lot.</h2>
+      <p class="ty-sub">Your responses go directly into shaping what we build. We'll be in touch before we launch.</p>
+      <div style="background:var(--teal-lt);border-radius:12px;padding:14px 16px;text-align:left">
+        <div style="font-size:12px;font-weight:500;color:var(--teal);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em">Your gift is below</div>
+        <div style="font-size:13px;color:#085041;line-height:1.6">200+ N8n workflow templates, plug-and-play across industries. No setup required — fork and run.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eye">Your reward — 200+ templates</div>
+      <h3 class="tmpl-title">N8n Automation Templates — All Industries</h3>
+      <p class="tmpl-sub">Workflows covering Healthcare, E-commerce, HR, Finance, Marketing, Logistics, CRM, and more. Fork the repo, connect your credentials, run.</p>
+      <div class="chips">
+        <span class="chip">Healthcare</span><span class="chip">E-commerce</span><span class="chip">Finance</span>
+        <span class="chip">HR &amp; Ops</span><span class="chip">Marketing</span><span class="chip">Logistics</span>
+        <span class="chip">CRM</span><span class="chip">SaaS</span><span class="chip">Education</span>
+        <span class="chip">Legal</span><span class="chip">Real estate</span><span class="chip">+14 more</span>
+      </div>
+      <a class="gh" href="https://github.com/wassupjay/n8n-free-templates" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        <div class="gh-meta">
+          <div class="gh-lbl">Open on GitHub</div>
+          <div class="gh-url">github.com/wassupjay/n8n-free-templates</div>
+        </div>
+        <div class="gh-star">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#e3b341"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Free
+        </div>
+      </a>
+    </div>
+    <div class="footer">Built with care &middot; <a href="mailto:research@khayal.in" style="color:var(--teal);text-decoration:none">research@khayal.in</a></div>
+  </div>
+</div>
+
+<script>
+var FORMSPREE_ID = 'mdapdozy';
+var cur = 1, total = 10, A = {};
+
+function startForm() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('form').style.display = 'block';
+  nav();
+}
+
+function pick(btn, qk) {
+  var opts = btn.parentNode.querySelectorAll('.opt');
+  for (var i = 0; i < opts.length; i++) opts[i].classList.remove('on');
+  btn.classList.add('on');
+  A[qk] = btn.textContent.trim();
+}
+
+function toggle(btn, qk) {
+  btn.classList.toggle('on');
+  var opts = btn.parentNode.querySelectorAll('.opt.on');
+  var vals = [];
+  for (var i = 0; i < opts.length; i++) vals.push(opts[i].textContent.trim());
+  A[qk] = vals;
+}
+
+function scale(btn, qk) {
+  var row = btn.parentNode.querySelectorAll('.sbtn');
+  for (var i = 0; i < row.length; i++) row[i].classList.remove('on');
+  btn.classList.add('on');
+  A[qk] = btn.textContent.trim();
+}
+
+function ok() {
+  if (cur === 7 || cur === 8 || cur === 10) return true;
+  if (cur === 4 || cur === 6) return A['q'+cur] && A['q'+cur].length > 0;
+  return !!A['q'+cur];
+}
+
+function goNext() {
+  if (!ok()) {
+    var c = document.querySelector('.form-card');
+    c.style.outline = '2px solid #E24B4A';
+    setTimeout(function(){ c.style.outline=''; }, 700);
+    return;
+  }
+  if (cur < total) {
+    showQ(cur + 1);
+    window.scrollTo({top:0, behavior:'smooth'});
+  } else {
+    submit();
+  }
+}
+
+function goBack() {
+  if (cur > 1) {
+    showQ(cur - 1);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+function showQ(n) {
+  document.getElementById('q'+cur).classList.remove('on');
+  document.getElementById('q'+n).classList.add('on');
+  cur = n;
+  nav();
+}
+
+function nav() {
+  document.getElementById('btn-back').style.visibility = cur > 1 ? 'visible' : 'hidden';
+  document.getElementById('next-lbl').textContent = cur === total ? 'Submit' : 'Next';
+  var pct = Math.round(cur / total * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-lbl').textContent = 'Question ' + cur + ' of ' + total;
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+function submit() {
+  var btn = document.getElementById('btn-next');
+  btn.disabled = true;
+  document.getElementById('next-lbl').textContent = 'Submitting...';
+
+  var p = {
+    q1_distance:        A['q1']  || '-',
+    q2_hours_per_week:  A['q2']  || '-',
+    q3_monthly_spend:   A['q3']  || '-',
+    q4_pain_points:    (A['q4']  || []).join(', ') || '-',
+    q5_stress_level:    A['q5']  || '-',
+    q6_current_system: (A['q6']  || []).join(', ') || '-',
+    q7_worst_moment:    A['q7']  || '-',
+    q8_automation_wish: A['q8'] || '-',
+    q9_willingness_pay: A['q9'] || '-',
+    q10_email:          A['q10'] || '-',
+    _subject: 'New response — Parent Care Research'
+  };
+
+  fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json','Accept':'application/json'},
+    body: JSON.stringify(p)
+  }).then(function(r) {
+    if (r.ok) {
+      document.getElementById('form').style.display = 'none';
+      document.getElementById('ty').classList.add('on');
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else { throw 0; }
+  }).catch(function() {
+    btn.disabled = false;
+    document.getElementById('next-lbl').textContent = 'Submit';
+    document.getElementById('errbox').style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
